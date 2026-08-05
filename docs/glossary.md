@@ -23,8 +23,9 @@ on first use" lives in our working style, not here.)
   the frontend only ever sees this.
 - **Environment variables / `.env`** — config kept outside the code, so going public is
   safe and easy.
-- **localStorage** — simple key-value storage in the browser that persists across page
-  reloads.
+- **localStorage** — a small key-value store of strings the browser keeps on disk, one
+  per origin; survives reloads and browser restarts (unlike anything held in a page's or
+  a process's memory).
 - **HTTP** — the web's request/response protocol: how separate programs (like our
   frontend and backend) send messages to each other over a network.
 - **JSON** — a lightweight text data format (e.g. `{"username": "Ash"}`) that both Python
@@ -70,6 +71,12 @@ on first use" lives in our working style, not here.)
   fetch, because none can see the others' in-flight work.
 - **Double-checked caching** — the stampede fix: check the cache, take a per-key lock,
   check again inside it, and only then fetch.
+- **Callback prop** — a function passed to a child component as a prop (`onSelect`) so
+  the child can report events upward. Data flows down as props; events flow up as calls;
+  the child never knows what the parent does with the report.
+- **Lazy initializer** — passing a function itself (not a call) to `useState`, so the
+  initial value is computed once on the first render — ours reads localStorage — instead
+  of on every re-render.
 
 _(Grown as we meet terms — Tailwind utilities, Pydantic model, async/await, hooks beyond
-`useState`, and Step 7's localStorage patterns are next.)_
+`useState` are next.)_

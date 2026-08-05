@@ -79,7 +79,10 @@ fallback). The frontend has exactly one friendly message per state.
 
 - **Structure:** `frontend/` (React + TS + Vite + Tailwind v4 on :5173 — `src/types.ts`
   mirrors the canonical shape field for field; `src/api.ts` is the single fetch seam,
-  converting every request outcome into one `SearchResult`; `src/components/PlayerCard.tsx`
+  converting every request outcome into one `SearchResult`; `src/recentSearches.ts` is the
+  localStorage seam (recent successful searches: validated reads that collapse any bad
+  data to an empty list, a pure newest-first/dedup rule capped at 5, writes that silently
+  degrade if storage is unavailable); `src/components/PlayerCard.tsx`
   renders success; `App.tsx` holds the idle/loading/error/success state machine; visual
   tokens live in [`style-guide.md`](style-guide.md)), `backend/` (FastAPI on :8000, CORS
   allowlisting the dev frontend origins, GET only).

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { searchPlayer } from './api'
 import { PlayerCard } from './components/PlayerCard'
+import { RecentSearches } from './components/RecentSearches'
 import { addRecentSearch, loadRecentSearches, saveRecentSearches } from './recentSearches'
 import type { PlayerProfile } from './types'
 
@@ -44,6 +45,11 @@ function App() {
     void runSearch(query.trim())
   }
 
+  function handleClearRecent() {
+    setRecent([])
+    saveRecentSearches([])
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <main className="mx-auto max-w-2xl px-6 py-16">
@@ -72,6 +78,13 @@ function App() {
               Search
             </button>
           </form>
+          {recent.length > 0 && (
+            <RecentSearches
+              searches={recent}
+              onSelect={runSearch}
+              onClear={handleClearRecent}
+            />
+          )}
         </section>
 
         <section
