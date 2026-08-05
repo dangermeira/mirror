@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { searchPlayer } from './api'
 import { PlayerCard } from './components/PlayerCard'
+import { addRecentSearch, loadRecentSearches, saveRecentSearches } from './recentSearches'
 import type { PlayerProfile } from './types'
 
 // The UI's fixed set of states — the frontend twin of the backend's failure
@@ -15,20 +16,32 @@ type SearchState =
 function App() {
   const [query, setQuery] = useState('')
   const [search, setSearch] = useState<SearchState>({ status: 'idle' })
+  // Passing the function itself = a lazy initializer: the disk read runs once,
+  // on the first render, not again on every re-render.
+  const [recent, setRecent] = useState(loadRecentSearches)
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const battletag = query.trim()
+  // The one search path — the form submit and (next increment) the recent-search
+  // chips both funnel through here, so the guard below covers every entry point.
+  async function runSearch(battletag: string) {
     // The loading guard is load-bearing: the button stays enabled (aria-disabled
     // keeps keyboard focus alive), so this line is what blocks double-submits.
     if (!battletag || search.status === 'loading') return
+    setQuery(battletag) // the input always shows what's actually being searched
     setSearch({ status: 'loading', battletag })
     const result = await searchPlayer(battletag)
-    setSearch(
-      result.ok
-        ? { status: 'success', profile: result.profile }
-        : { status: 'error', message: result.message },
-    )
+    if (result.ok) {
+      const next = addRecentSearch(recent, battletag)
+      setRecent(next)
+      saveRecentSearches(next)
+      setSearch({ status: 'success', profile: result.profile })
+    } else {
+      setSearch({ status: 'error', message: result.message })
+    }
+  }
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    void runSearch(query.trim())
   }
 
   return (
