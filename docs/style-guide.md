@@ -55,7 +55,7 @@ step plus medium weight, for controls only.
 
 Everything sits on Tailwind's 4px grid. Project rhythm:
 
-- **Gaps between siblings:** `gap-2` / `gap-3`.
+- **Gaps between siblings:** `gap-2` / `gap-3`; stacked sections inside a panel: `gap-6`.
 - **Control sizing:** height `h-10`, horizontal padding `px-4` (inputs) / `px-5` (buttons).
 - **Section rhythm:** `mt-10` between header and content, `mt-16` before major zones;
   page frame `px-6 py-16`.

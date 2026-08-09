@@ -1,6 +1,7 @@
 # Mirror — Development Plan
 
-> **Current status:** Phase 1, Step 7 (recent searches) ✅ done. **Next:** Step 8 — polish pass.
+> **Current status:** Phase 1 ✅ COMPLETE — all 8 steps done. **Next:** architecture
+> deep-dive (Luan), then public deployment (parked until after it).
 > _Last reviewed: 2026-08-08_
 
 This doc holds **intent and ordering** — what we're building and in what sequence. It
@@ -32,7 +33,7 @@ provides.
   states. *Done when: searching a username shows real stats in the UI.*
 - [x] **7. Frontend: recent searches** — localStorage QoL. *Done when: recent searches
   persist across reloads.*
-- [ ] **8. Polish pass** — apply the design tokens so it looks intentional. *Done when:
+- [x] **8. Polish pass** — apply the design tokens so it looks intentional. *Done when:
   it matches the style-guide and the "don't" list.*
 
 ## Later phases (parked — not now)
