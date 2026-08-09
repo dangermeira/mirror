@@ -8,6 +8,25 @@ Format: **Date — Decision.** Options considered · why · what I learned.
 
 ---
 
+**2026-08-08 — Step 7: recent searches behind a localStorage seam.**
+Options for the stored value: the searched BattleTag string · the profile's `display_name`
+· a richer object (counts, timestamps). Chose the plain searched string, newest first — it
+is the one value guaranteed to re-run a search, and nothing on screen needs more. The rule
+that decided it: *store exactly what rebuilds the screen.* Success-only (typos never become
+chips); case-insensitive dedup keeping the new casing, cap 5 — client-side only, the
+backend cache still keys spellings separately (Step-4 deferral stands). Reads validate
+down to `[]` on any problem because this boundary has no guarantor (unlike the fetch,
+which borrows `response_model`'s guarantee); writes swallow failures — a convenience
+feature degrades silently, the opposite policy from backend failures, which raise into
+first-class states (must-hear vs must-not-notice). No `useEffect`: persistence is
+event-driven and lives in the handlers; accepted micro-race — Clear during an in-flight
+search is undone by that search's success write. Deferred (recorded, not dropped):
+per-chip delete; cross-tab sync (the `storage` event); schema versioning beyond the
+tolerant parse; focus return after Clear unmounts the chip row (needs a ref); unit tests
+for the pure helpers await a frontend test runner.
+Learned: two deliberate failure policies can coexist in one app — choose per feature by
+asking whether the user must hear about the failure or must never notice it.
+
 **2026-07-21 — Step 6 code review: fixed 12, deferred 4.**
 A max-effort multi-angle review (10 finders, adversarial verification, fresh-eyes sweep)
 surfaced 15 confirmed findings. Fixed now: the unguarded success-path `response.json()`
