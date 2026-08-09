@@ -1,7 +1,7 @@
 # Mirror — Development Plan
 
-> **Current status:** Phase 1, Step 6 (frontend connected to backend) ✅ done. **Next:** Step 7 — recent searches.
-> _Last reviewed: 2026-07-21_
+> **Current status:** Phase 1, Step 7 (recent searches) ✅ done. **Next:** Step 8 — polish pass.
+> _Last reviewed: 2026-08-08_
 
 This doc holds **intent and ordering** — what we're building and in what sequence. It
 does *not* describe how the code currently works (that's [`architecture.md`](architecture.md)).
@@ -30,7 +30,7 @@ provides.
   search bar + empty dark layout. *Done when: the shell renders and Tailwind styles apply.*
 - [x] **6. Frontend: connect to backend** — fetch + display real stats; loading + error
   states. *Done when: searching a username shows real stats in the UI.*
-- [ ] **7. Frontend: recent searches** — localStorage QoL. *Done when: recent searches
+- [x] **7. Frontend: recent searches** — localStorage QoL. *Done when: recent searches
   persist across reloads.*
 - [ ] **8. Polish pass** — apply the design tokens so it looks intentional. *Done when:
   it matches the style-guide and the "don't" list.*

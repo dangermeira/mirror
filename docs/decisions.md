@@ -8,6 +8,66 @@ Format: **Date — Decision.** Options considered · why · what I learned.
 
 ---
 
+**2026-08-08 — Step 7 code review: fixed 14, deferred 5.**
+Ten finder angles plus a fresh-eyes sweep on the diff (51 raw candidates, ~20 distinct
+mechanisms); serious findings verified before fixing — the headline trigger was reproduced
+in node before any code changed. Fixed: `encodeURIComponent` moved inside `searchPlayer`'s
+guarded path — a lone-surrogate stored entry (reproducible via `JSON.parse` of a
+hand-edited value) threw *outside* every try/catch, wedging the UI in `loading` forever
+with every later search blocked by the loading guard; the seam's contract is "every
+outcome becomes a `SearchResult`, never a throw," and this was its one leak. The storage
+module now funnels every read AND write through one `normalize` rule (trim, drop
+blank/overlong entries, case-dedup, cap), closing three cousins at once: untrimmed stored
+chips that 404'd on click and re-persisted themselves, duplicate stored entries colliding
+with the chips' `key={battletag}`, and unbounded hand-edited strings breaking layout and
+request lines. The state+disk write pairing was replaced by operation-level
+`recordRecentSearch`/`clearRecentSearches` that re-read the disk before writing — this
+*removes* the previously accepted Clear-during-flight race instead of racing it (the old
+entry also understated that race: the entire pre-Clear list resurrected, not one entry;
+superseded here), stops tabs erasing each other's writes, and makes a failed Clear honest
+(the list re-read from disk comes back instead of faking success). `.trim()` moved inside
+`runSearch` so both entry points — form and chips — normalize at the choke point,
+restoring api.ts's documented "arrives trimmed" contract. The chips gained the Search
+button's loading affordance (`aria-disabled` + dimming), the style guide's control recipe
+(`h-10`, `px-5`, `text-sm font-medium`, focus ring-offset), an explicit `role="list"`
+(Tailwind's reset strips list-style, which makes some screen readers drop the list role
+and its label), and Clear an explicit accessible name; the empty case moved into the
+component (`return null`) so no caller can render an orphan Clear button; stale comments
+and the lazy-initializer wording (StrictMode runs initializers twice in dev) corrected in
+code, glossary, and architecture. Deferred (recorded, not dropped): Unicode NFC
+normalization in the dedup (composed vs decomposed names occupy two slots — same family
+as the Step-4 normalization deferral); cross-tab live sync via the `storage` event
+(read-modify-write already prevents destructive clobbering; there's just no reactive
+refresh); Clear's focus return plus a live-region announcement (Step-8 a11y pair);
+type-aware lint rules that would catch floating promises (the recipe is already in
+frontend/README.md); per-chip delete (pre-existing). Trade accepted: disk is now the
+source of truth, so with storage entirely unavailable the row shows at most the latest
+search. Process note: the conventions angle flagged that increments 1–2 shipped code
+without their docs — "same commit" means per commit, not per step; applied from this
+commit on.
+Learned: a seam is only as strong as its narrowest rule — one normalizer shared by both
+sides beats per-function validation; and re-reading cheap durable state beats carrying a
+copy across an `await`.
+
+**2026-08-08 — Step 7: recent searches behind a localStorage seam.**
+Options for the stored value: the searched BattleTag string · the profile's `display_name`
+· a richer object (counts, timestamps). Chose the plain searched string, newest first — it
+is the one value guaranteed to re-run a search, and nothing on screen needs more. The rule
+that decided it: *store exactly what rebuilds the screen.* Success-only (typos never become
+chips); case-insensitive dedup keeping the new casing, cap 5 — client-side only, the
+backend cache still keys spellings separately (Step-4 deferral stands). Reads validate
+down to `[]` on any problem because this boundary has no guarantor (unlike the fetch,
+which borrows `response_model`'s guarantee); writes swallow failures — a convenience
+feature degrades silently, the opposite policy from backend failures, which raise into
+first-class states (must-hear vs must-not-notice). No `useEffect`: persistence is
+event-driven and lives in the handlers; accepted micro-race — Clear during an in-flight
+search is undone by that search's success write. Deferred (recorded, not dropped):
+per-chip delete; cross-tab sync (the `storage` event); schema versioning beyond the
+tolerant parse; focus return after Clear unmounts the chip row (needs a ref); unit tests
+for the pure helpers await a frontend test runner.
+Learned: two deliberate failure policies can coexist in one app — choose per feature by
+asking whether the user must hear about the failure or must never notice it.
+
 **2026-07-21 — Step 6 code review: fixed 12, deferred 4.**
 A max-effort multi-angle review (10 finders, adversarial verification, fresh-eyes sweep)
 surfaced 15 confirmed findings. Fixed now: the unguarded success-path `response.json()`
