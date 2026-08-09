@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# Mirror — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The browser side of Mirror: React + TypeScript + Vite, styled with Tailwind v4.
+Type a BattleTag, the app fetches the canonical profile from the Mirror backend
+(`:8000`) and reflects the stats back. Project-wide docs are canonical in the
+repo's [`docs/`](../docs) — start with `architecture.md` and `style-guide.md`.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+| --- | --- |
+| `npm install` | rebuild `node_modules/` from `package.json` |
+| `npm run dev` | dev server on `http://localhost:5173` (strict port) |
+| `npm run build` | type-check (`tsc -b`) + production bundle into `dist/` |
+| `npm run lint` | oxlint |
+| `npm run preview` | serve the built `dist/` locally |
 
-## React Compiler
+## Config
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Copy `.env.example` to `.env` and adjust if needed. Frontend env values are
+baked into the shipped JavaScript at build time — configuration only, never
+secrets.
 
-## Expanding the Oxlint configuration
+## Linting note
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+oxlint currently runs its default + react-hooks rules only. Type-aware rules
+(`no-floating-promises`, `no-misused-promises`) need the `oxlint-tsgolint`
+package and `"options": { "typeAware": true }` in `.oxlintrc.json` — a recorded
+deferral in `docs/decisions.md` (Step 7 review).

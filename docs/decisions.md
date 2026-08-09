@@ -8,6 +8,26 @@ Format: **Date — Decision.** Options considered · why · what I learned.
 
 ---
 
+**2026-08-08 — Step 8: polish pass — scaffold identity out, project identity in.**
+A three-reviewer audit against the style guide and its "don't" list found the last
+template tells. Fixed: the favicon was still the stock Vite logo — purple gradient plus
+blur, three don't-list bans in one file, survived three reviews because nobody audits
+what a scaffold put there — replaced with a hand-authored SVG mark built from the
+project's own three tokens (slate-950 tile, slate-800 border, orange-500 "M");
+`frontend/README.md` was the untouched Vite template → rewritten for Mirror (keeping the
+type-aware-lint recipe the Step-7 deferral points at); package name "frontend" →
+"mirror-frontend" (lockfile regenerated); the loading status line moved from muted
+`slate-500` (with `animate-pulse` halving its contrast further) to secondary `slate-400`;
+the shell gained a descriptive title, meta description, `theme-color`, and a body-level
+`bg-slate-950` so the first paint is dark instead of flashing white before React mounts.
+One guide amendment instead of a code change: `gap-6` between a card's stacked sections
+has been the shipped intent since Step 6, so the guide now sanctions it explicitly rather
+than the code silently exceeding the sibling-gap vocabulary. **Deploy: postponed by
+decision** — Luan runs a full architecture-understanding pass first; Phase 1 code is
+complete.
+Learned: defaults are invisible until audited for — review finds what changed, not what
+was already there.
+
 **2026-08-08 — Step 7 code review: fixed 14, deferred 5.**
 Ten finder angles plus a fresh-eyes sweep on the diff (51 raw candidates, ~20 distinct
 mechanisms); serious findings verified before fixing — the headline trigger was reproduced

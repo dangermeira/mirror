@@ -99,7 +99,7 @@ function App() {
               <p className="text-sm text-slate-500">Search a player to see their stats.</p>
             )}
             {search.status === 'loading' && (
-              <p className="animate-pulse text-sm text-slate-500">
+              <p className="animate-pulse text-sm text-slate-400">
                 Looking up {search.battletag}…
               </p>
             )}

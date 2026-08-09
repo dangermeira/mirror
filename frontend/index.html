@@ -4,9 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mirror</title>
+    <meta name="description" content="Type a BattleTag — see the player's Overwatch 2 career stats reflected back." />
+    <meta name="theme-color" content="#020617" />
+    <title>Mirror — player stats, reflected back</title>
   </head>
-  <body>
+  <!-- bg-slate-950 here (not just in App) so the first paint is already dark —
+       without it the page flashes white until React mounts. -->
+  <body class="bg-slate-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
