@@ -74,9 +74,11 @@ on first use" lives in our working style, not here.)
 - **Callback prop** — a function passed to a child component as a prop (`onSelect`) so
   the child can report events upward. Data flows down as props; events flow up as calls;
   the child never knows what the parent does with the report.
-- **Lazy initializer** — passing a function itself (not a call) to `useState`, so the
-  initial value is computed once on the first render — ours reads localStorage — instead
-  of on every re-render.
+- **Lazy initializer** — passing a function itself (not a call) to `useState`; React
+  computes the initial value only at mount (StrictMode repeats the call in dev) — ours
+  reads localStorage — instead of on every re-render.
+- **Chip** — a small pill-shaped button showing one recent search; clicking it re-runs
+  that search.
 
 _(Grown as we meet terms — Tailwind utilities, Pydantic model, async/await, hooks beyond
 `useState` are next.)_

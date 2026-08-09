@@ -26,11 +26,20 @@ const REQUEST_TIMEOUT_MS = 10_000 // mirrors the backend's own upstream timeout
 
 const UNREADABLE_MESSAGE = "The backend sent a response we couldn't read."
 const UNREACHABLE_MESSAGE = "Can't reach Mirror's backend — is it running?"
+const UNSEARCHABLE_MESSAGE = "That BattleTag contains characters that can't be searched."
 
 export async function searchPlayer(battletag: string): Promise<SearchResult> {
   // "#" would start a URL fragment and never be sent — encode it to %23.
-  // (App.tsx owns input normalization; the value arrives trimmed.)
-  const playerId = encodeURIComponent(battletag)
+  // (runSearch owns input normalization; the value arrives trimmed.)
+  let playerId: string
+  try {
+    playerId = encodeURIComponent(battletag)
+  } catch {
+    // encodeURIComponent throws URIError on malformed strings (lone
+    // surrogates, e.g. from hand-edited storage). This seam turns every
+    // outcome into a SearchResult — nothing may escape it as a throw.
+    return { ok: false, state: "UNKNOWN", message: UNSEARCHABLE_MESSAGE }
+  }
 
   let response: Response
   try {
